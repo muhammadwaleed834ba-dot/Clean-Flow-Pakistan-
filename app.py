@@ -347,12 +347,13 @@ except Exception as exc:
 # Optional future paywall toggle (OFF by default -> 100% free access at launch)
 try:
     paywall_enabled = bool(st.secrets.get("ENABLE_PAYWALL", False))
-    client_secret = str(st.secrets.get("CLIENT_SERVICE_PIN", "CLEANFLOW2026"))
-    admin_secret = str(st.secrets.get("TEAM_ADMIN_PIN", "TEAM786"))
+    client_secret = str(st.secrets["CLIENT_SECRET"]) if "CLIENT_SECRET" in st.secrets else None
+    admin_secret = str(st.secrets["ADMIN_SECRET"]) if "ADMIN_SECRET" in st.secrets else None
 except Exception:
     paywall_enabled = False
-    client_secret = "CLEANFLOW2026"
-    admin_secret = "TEAM786"
+    client_secret = None
+    admin_secret = None
+    
 st.sidebar.markdown("---")
 if paywall_enabled:
     st.sidebar.markdown("### 🔐 CLIENT LICENSE ACCESS")
