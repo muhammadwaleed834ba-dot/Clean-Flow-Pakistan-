@@ -4,7 +4,31 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from database import TREATMENT_STAGES
 from engine import langmuir_isotherm, calc_precipitation_efficiency, PRECIPITATION_PARAMS
-
+def apply_dark_theme(fig):
+    fig.update_layout(
+        paper_bgcolor="#0F172A",
+        plot_bgcolor="#0F172A",
+        font=dict(color="#F8FAFC", size=12),
+        title_font=dict(color="#FFFFFF", size=16),
+        legend_font=dict(color="#F8FAFC"),
+    )
+    fig.update_xaxes(
+        color="#E2E8F0",
+        tickfont=dict(color="#E2E8F0"),
+        title_font=dict(color="#FFFFFF"),
+        gridcolor="rgba(255,255,255,0.15)",
+        linecolor="rgba(255,255,255,0.35)",
+    )
+    fig.update_yaxes(
+        color="#E2E8F0",
+        tickfont=dict(color="#E2E8F0"),
+        title_font=dict(color="#FFFFFF"),
+        gridcolor="rgba(255,255,255,0.15)",
+        linecolor="rgba(255,255,255,0.35)",
+    )
+    return fig
+    
+    
 
 def render_3d_treatment_plant(
     overall_removal: float,
@@ -159,8 +183,10 @@ def render_stage_profile_chart(stages_dict: dict) -> go.Figure:
         height=410,
         legend=dict(orientation="h", y=-0.25),
     )
+    fig = apply_dark_theme(fig)
     return fig
-
+    
+    
 # --- START OF PART 2 ---
 
 def render_ph_selectivity_curves(target_ph: float) -> go.Figure:
@@ -200,7 +226,10 @@ def render_ph_selectivity_curves(target_ph: float) -> go.Figure:
         plot_bgcolor="#0b0f19",
         height=370,
         legend=dict(orientation="h", y=-0.25),
-    )
+    )    
+    fig = apply_dark_theme(fig)
+    
+    
     return fig
 
 
@@ -232,6 +261,7 @@ def render_langmuir_curves(adsorbent_df: pd.DataFrame) -> go.Figure:
         height=390,
         legend=dict(orientation="h", y=-0.25),
     )
+    fig = apply_dark_theme(fig)
     return fig
 
 
@@ -282,8 +312,10 @@ def render_sensitivity_chart(sens_df: pd.DataFrame) -> go.Figure:
     )
     fig.update_yaxes(title_text="Daily OPEX (PKR/day)", range=[0, max_opex * 1.28], secondary_y=False)
     fig.update_yaxes(title_text="Overall Removal (%)", range=[0, 112], secondary_y=True)
+    
+    fig = apply_dark_theme(fig)
     return fig
-
+    
 
 def render_farm_to_food_sankey(
     total_in: float, total_out: float, soil_mg_kg: float, crop_mg_kg: float
@@ -375,4 +407,5 @@ def render_validation_comparison_chart(val_df: pd.DataFrame) -> go.Figure:
         height=390,
         legend=dict(orientation="h", y=-0.25),
     )
-    return fig
+        fig = apply_dark_theme(fig)
+        return fig 
