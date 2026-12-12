@@ -670,8 +670,8 @@ with tab4:
     st.subheader("Governing Engineering & Materials Equations")
     st.latex(r"1.\;\text{Langmuir Adsorption Isotherm: } q_{e,i} = \frac{q_{\max,i} K_{L,i} C_{e,i}}{1 + K_{L,i} C_{e,i}} \quad (\text{mg/g})")
     st.latex(r"2.\;\text{pH-Selective Precipitation: } \eta_{\text{precip},i}(\text{pH}) = \eta_{\max,i}\exp\!\left(-\frac{1}{2}\left(\frac{\text{pH} - \text{pH}_{\text{opt},i}}{\sigma_i}\right)^2\right)")
-            st.latex(r"3.\;\text{Daily Adsorbent and Stabilized Sludge Mass: } M_{\text{ads}} = Q \times D, \quad M_{\text{stab}} = 1.30\,M_{\text{sludge}}")
-        st.latex(r"4.\;\text{Preliminary CAPEX and Net Monthly OPEX: } \text{CAPEX} = \text{CAPEX}_{\text{ref}}\left(\frac{Q}{Q_{\text{ref}}}\right)^{0.65}, \quad \text{OPEX}_{\text{net}} = 26\,\text{OPEX}_{\text{daily}} - R_{\text{metal}}")
+    st.latex(r"3.\;\text{Daily Adsorbent and Stabilized Sludge Mass: } M_{\text{ads}} = Q \times D, \quad M_{\text{stab}} = 1.30\,M_{\text{sludge}}")
+    st.latex(r"4.\;\text{Preliminary CAPEX and Net Monthly OPEX: } \text{CAPEX} = \text{CAPEX}_{\text{ref}}\left(\frac{Q}{Q_{\text{ref}}}\right)^{0.65}, \quad \text{OPEX}_{\text{net}} = 26\,\text{OPEX}_{\text{daily}} - R_{\text{metal}}")
         
 
     with st.expander("📚 Assumptions & Sources", expanded=True):
