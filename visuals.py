@@ -8,9 +8,18 @@ def apply_dark_theme(fig):
     fig.update_layout(
         paper_bgcolor="#0F172A",
         plot_bgcolor="#0F172A",
-        font=dict(color="#F8FAFC", size=12),
-        title_font=dict(color="#FFFFFF", size=16),
-        legend_font=dict(color="#F8FAFC"),
+        font=dict(color="#F8FAFC", family="Inter, sans-serif", size=11),
+        title=None,
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="left",
+            x=0.0,
+            font=dict(size=10, color="#F8FAFC"),
+            bgcolor="rgba(15, 23, 42, 0.0)",
+        ),
+        margin=dict(l=48, r=24, t=72, b=92),
     )
     fig.update_xaxes(
         color="#E2E8F0",
@@ -18,6 +27,7 @@ def apply_dark_theme(fig):
         title_font=dict(color="#FFFFFF"),
         gridcolor="rgba(255,255,255,0.15)",
         linecolor="rgba(255,255,255,0.35)",
+        automargin=True,
     )
     fig.update_yaxes(
         color="#E2E8F0",
@@ -25,8 +35,10 @@ def apply_dark_theme(fig):
         title_font=dict(color="#FFFFFF"),
         gridcolor="rgba(255,255,255,0.15)",
         linecolor="rgba(255,255,255,0.35)",
+        automargin=True,
     )
     return fig
+    
     
     
 
@@ -174,15 +186,15 @@ def render_stage_profile_chart(stages_dict: dict) -> go.Figure:
         )
 
     fig.update_layout(
-        title="pH-Selective Heavy Metal Drop Across 4 Treatment Stages",
+        title=None,)
         xaxis_title="Treatment Stage",
         yaxis_title="Concentration (mg/L)",
         template="plotly_dark",
         paper_bgcolor="#111827",
         plot_bgcolor="#0b0f19",
         height=440,
-        margin=dict(l=55, r=20, t=80, b=95),
-        legend=dict(orientation="h", y=1.15, x=0.0, font=dict(color="#F8FAFC", size=11)),
+        margin=dict(l=55, r=20, t=96, b=95),
+        legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="left", x=0.0, font=dict(color="#F8FAFC", size=10)),) x=0.0, font=dict(color="#F8FAFC", size=11)),
         
     )
     fig = apply_dark_theme(fig)
