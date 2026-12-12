@@ -180,8 +180,10 @@ def render_stage_profile_chart(stages_dict: dict) -> go.Figure:
         template="plotly_dark",
         paper_bgcolor="#111827",
         plot_bgcolor="#0b0f19",
-        height=410,
-        legend=dict(orientation="h", y=-0.25),
+        height=440,
+        margin=dict(l=55, r=20, t=80, b=95),
+        legend=dict(orientation="h", y=1.15, x=0.0, font=dict(color="#F8FAFC", size=11)),
+        
     )
     fig = apply_dark_theme(fig)
     return fig
@@ -330,8 +332,11 @@ def render_farm_to_food_sankey(
     fig = go.Figure(
         data=[
             go.Sankey(
-                node=dict(
-                    pad=18,
+                            arrangement="snap",
+            textfont=dict(color="#F8FAFC", size=12, family="Arial"),
+            node=dict(
+                pad=28,
+                
                     thickness=20,
                     line=dict(color="#1e293b", width=1),
                     label=[
@@ -359,13 +364,18 @@ def render_farm_to_food_sankey(
             )
         ]
     )
-    fig.update_layout(
-        title="Indicative Drain → Soil → Crop → Food Screening Pathway",
+        fig.update_layout(
+        title=dict(
+            text="Indicative Drain -> Soil -> Crop -> Food Screening Pathway",
+            font=dict(color="#FFFFFF", size=14),
+        ),
+        font=dict(color="#F8FAFC", size=12),
         template="plotly_dark",
         paper_bgcolor="#111827",
-        height=390,
-        margin=dict(l=15, r=15, t=42, b=15),
-    )
+        height=430,
+        margin=dict(l=15, r=15, t=55, b=25),
+        )
+
     return fig
 
 
@@ -382,8 +392,9 @@ def render_validation_comparison_chart(val_df: pd.DataFrame) -> go.Figure:
             marker_color="#38bdf8",
             text=val_df["Reported Removal (%)"].astype(str) + "%",
             textposition="outside",
+            textfont=dict(color="#FFFFFF", size=11),
         )
-    )
+    
     fig.add_trace(
         go.Bar(
             x=labels,
@@ -391,7 +402,8 @@ def render_validation_comparison_chart(val_df: pd.DataFrame) -> go.Figure:
             name="CleanFlow Predicted (%)",
             marker_color="#10b981",
             text=val_df["CleanFlow Predicted (%)"].astype(str) + "%",
-            textposition="outside",
+            textposition="outside",            textfont=dict(color="#FFFFFF", size=11),
+            
         )
     )
 
@@ -404,8 +416,10 @@ def render_validation_comparison_chart(val_df: pd.DataFrame) -> go.Figure:
         template="plotly_dark",
         paper_bgcolor="#111827",
         plot_bgcolor="#0b0f19",
-        height=390,
-        legend=dict(orientation="h", y=-0.25),
+        height=430,
+        margin=dict(l=55, r=20, t=85, b=95),
+        legend=dict(orientation="h", y=1.15, x=0.0, font=dict(color="#F8FAFC", size=11)),
+        
     )
         fig = apply_dark_theme(fig)
         return fig 
