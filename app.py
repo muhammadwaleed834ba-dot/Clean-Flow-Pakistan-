@@ -501,12 +501,14 @@ with tab1:
             use_mem=use_mem,
             active_step=active_step_num,
         )
-        st.plotly_chart(fig_3d, width="stretch")
+        st.plotly_chart(fig_3d, width="stretch", theme=None)
+            
 
     with c_right:
         st.caption("4-STAGE PH-SELECTIVE REMOVAL PROFILE")
         fig_drop = render_stage_profile_chart(sim["stages"])
-        st.plotly_chart(fig_drop, width="stretch")
+        st.plotly_chart(fig_drop, width="stretch", theme=None)
+        
 
     st.subheader("Pakistan EPA NEQS Discharge Limit Checker (Red / Yellow / Green)")
     st.caption(f"ℹ️ {NEQS_RULE_TEXT}")
@@ -547,7 +549,8 @@ with tab1:
     bot_left, bot_right = st.columns([1.15, 1.0])
     with bot_left:
         st.subheader("Hydroxide Precipitation Window (pH 3–11)")
-        st.plotly_chart(render_ph_selectivity_curves(target_ph), width="stretch")
+        st.plotly_chart(render_ph_selectivity_curves(target_ph), width="stretch", theme=None)
+        
 
     with bot_right:
         st.subheader("Corrosion-Safe Reactor Lining & Metal Recovery")
@@ -576,7 +579,8 @@ with tab2:
     m_left, m_right = st.columns([1.15, 1.0])
     with m_left:
         st.subheader("Langmuir Adsorption Isotherm Comparison")
-        st.plotly_chart(render_langmuir_curves(ADSORBENT_MEDIA), width="stretch")
+        st.plotly_chart(render_langmuir_curves(ADSORBENT_MEDIA), width="stretch", theme=None)
+                  
     with m_right:
         st.subheader("Daily OPEX Cost Breakdown (PKR/day)")
         econ_df = pd.DataFrame({
@@ -614,7 +618,8 @@ with tab2:
     )
     s_left, s_right = st.columns([1.05, 1.15])
     with s_left:
-        st.plotly_chart(render_sensitivity_chart(sens_df), width="stretch")
+        st.plotly_chart(render_sensitivity_chart(sens_df), width="stretch", theme=None)
+        
     with s_right:
         st.dataframe(sens_df, width="stretch", hide_index=True)
         st.caption(
@@ -649,6 +654,7 @@ with tab3:
             crop_mg_kg=sim["crop_uptake_mg_kg"],
         ),
         width="stretch",
+        theme=None,
     )
     render_tab_disclaimer()
 
@@ -696,7 +702,7 @@ with tab5:
     val_df = run_validation_benchmarks(ADSORBENT_MEDIA)
     metrics = compute_validation_metrics(val_df)
 
-    st.plotly_chart(render_validation_comparison_chart(val_df), width="stretch")
+    st.plotly_chart(render_validation_comparison_chart(val_df), width="stretch", theme=None)
 
     display_cols = [
         "Case ID",
